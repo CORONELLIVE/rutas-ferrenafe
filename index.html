@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#133b35">
+<title>Rutas Ferreñafe</title>
+<link rel="stylesheet" href="leaflet.css">
+<link rel="stylesheet" href="estilo.css">
+<script defer src="leaflet.js"></script>
+<script defer src="mapa.js"></script>
+<script defer src="google-config.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div><strong>Rutas Ferreñafe</strong><small>Ferreñafe y Pueblo Nuevo</small></div><div class="modes" role="group" aria-label="Tipo de mapa"><button id="normal" aria-pressed="true">Normal</button><button id="local" aria-pressed="false">Local</button></div></header>
+<main>
+<aside>
+<h1>¿A dónde vamos?</h1>
+<form id="search">
+<label for="query">Destino</label>
+<input id="query" placeholder="Ej. EsSalud o calle San Martín" autocomplete="off" required>
+<div class="actions"><button class="primary">Buscar ruta</button><button id="mic" type="button" aria-label="Activar micrófono"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8"/></svg> Hablar</button></div>
+</form>
+<p id="status" role="status">Busca un destino o elige un lugar guardado.</p>
+<div id="choices"></div>
+<button type="button" id="embedRoute" hidden>Ver ruta en Google Maps</button>
+<p id="embedStatus" role="status" hidden></p>
+<a id="google" target="_blank" rel="noopener noreferrer" hidden>Buscar en Google Maps ↗</a>
+<section>
+<h2>Lugares guardados</h2>
+<div id="saved"></div>
+<form id="save" hidden><label for="name">Nombre del lugar</label><input id="name" maxlength="70" required placeholder="Ej. Casa"><button class="primary">Guardar punto</button></form>
+<button id="pin" type="button">Marcar un punto en el mapa</button>
+</section>
+</aside>
+<div class="map-wrap"><div id="map" aria-label="Mapa de Ferreñafe"></div><iframe id="embeddedMap" title="Ruta en Google Maps" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen hidden></iframe><button id="closeEmbed" type="button" hidden>Volver al mapa</button><button id="gps" class="locate">◎ Mi ubicación</button></div>
+</main>
+</body>
+</html>
