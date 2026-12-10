@@ -17,3 +17,5 @@ Leaflet 1.9.4, licencia en leaflet-LICENSE.txt.
 Habilita Maps Embed API en Google Cloud con facturación activa. El uso de Embed es gratuito. Configura una clave web restringida a esa API y a la dirección de tu GitHub Pages. Pega la clave en google-config.js. Después de elegir un destino, toca Ver ruta en Google Maps y concede el permiso de ubicación. El mapa mostrará la ruta a partir de ese punto. Para seguir la posición y recalcular automáticamente, usa la vista de rutas original o abre Google Maps con su enlace.
 
 https://developers.google.com/maps/documentation/embed/quickstart
+
+En la versión pública, puedes abrir la ruta en Google Maps directamente. Para verla integrada, configura en la aplicación una clave web restringida a Maps Embed API y al sitio publicado. Finalizar viaje limpia la ruta y detiene el seguimiento de ubicación.

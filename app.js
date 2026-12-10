@@ -139,6 +139,14 @@ async function routeTo(place, zoom = true) {
   destination = place;
   closeEmbed();
   $('embedRoute').hidden = false;
+  $('finishTrip').hidden = false;
+  $('confirmed').textContent = place.name;
+  $('confirmed').hidden = false;
+  const link = new URL('https://www.google.com/maps/dir/');
+  link.search = new URLSearchParams({api:'1',destination:place.point.join(','),travelmode:'driving'});
+  $('google').href = link;
+  $('google').textContent = 'Abrir ruta en Google Maps ↗';
+  $('google').hidden = false;
   selectPoint(place);
   if (!position) {
     status('Permite el acceso a tu ubicación para calcular la ruta.');
@@ -394,7 +402,6 @@ function showEmbed() {
       if (!value?.trim()) return;
       sessionStorage.setItem('google-embed-key',value.trim());
       $('embedStatus').hidden = true;
-      $('google').hidden = true;
       showEmbed();
     };
     $('embedStatus').append(' ',configure);
@@ -417,6 +424,22 @@ function showEmbed() {
   $('embeddedMap').hidden = false;
   $('closeEmbed').hidden = false;
 }
+$('finishTrip').onclick = () => {
+  ++searchVersion;
+  ++routeVersion;
+  if (watcher !== undefined) navigator.geolocation.clearWatch(watcher);
+  watcher = position = destination = pending = path = undefined;
+  embedPending = pickPoint = false;
+  for (const layer of [line, gpsDot, destinationDot]) layer?.remove();
+  line = gpsDot = destinationDot = undefined;
+  closeEmbed();
+  for (const id of ['confirmed','embedRoute','finishTrip','google','save']) $(id).hidden = true;
+  $('choices').replaceChildren();
+  $('query').value = '';
+  map.setView(center,15);
+  status('Viaje finalizado. Busca o dicta otro destino.');
+  $('query').focus();
+};
 $('embedRoute').onclick = showEmbed;
 $('closeEmbed').onclick = closeEmbed;
 $('local').onclick = () => { closeEmbed(); setMode(true); };

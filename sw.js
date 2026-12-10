@@ -1,4 +1,4 @@
-const cacheName = 'ferre-rutas-v4';
+const cacheName = 'ferre-rutas-v5';
 const files = ['./','./index.html','./estilo.css','./leaflet.css','./leaflet.js','./mapa.js','./app.js','./google-config.js'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(files)).then(() => self.skipWaiting()));
